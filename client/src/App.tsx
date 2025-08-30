@@ -9,6 +9,7 @@ import AudioAnalysis from "@/pages/audio-analysis";
 import RaceDataPage from "@/pages/race-data";
 import VideoReview from "@/pages/video-review";
 import Timeline from "@/pages/timeline";
+import CoachingInsights from "@/pages/coaching-insights";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/race-data" component={RaceDataPage} />
       <Route path="/video-review" component={VideoReview} />
       <Route path="/timeline" component={Timeline} />
+      <Route path="/coaching-insights" component={CoachingInsights} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { queryClient } from "@/lib/queryClient";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UploadZone } from "@/components/ui/upload-zone";
 import { WordFrequencyChart } from "@/components/ui/charts/word-frequency-chart";
-import { Search, Play, Pause, Download, Eye, Trash2, Mic, Clock, FileAudio } from "lucide-react";
+import { Search, Play, Pause, Download, Eye, Trash2, Mic, Clock, FileAudio, Brain, Zap } from "lucide-react";
 
 interface AudioFile {
   id: string;
@@ -26,9 +28,36 @@ interface AudioFile {
 export default function AudioAnalysis() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedAudio, setSelectedAudio] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const { data: audioFiles = [], isLoading } = useQuery<AudioFile[]>({
     queryKey: ["/api/audio-files"],
+  });
+
+  const analyzeAudioMutation = useMutation({
+    mutationFn: async (audioFileId: string) => {
+      const response = await fetch(`/api/audio-files/${audioFileId}/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      if (!response.ok) {
+        throw new Error('Failed to analyze audio');
+      }
+      return response.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Analysis Complete",
+        description: "Speech patterns analyzed and coaching insights generated!",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Analysis Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
   });
 
   const filteredAudioFiles = audioFiles.filter(file =>
@@ -212,6 +241,17 @@ export default function AudioAnalysis() {
                             <Play className="h-4 w-4 mr-1" />
                           )}
                           {selectedAudio === file.id ? 'Pause' : 'Play'}
+                        </Button>
+                        
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => analyzeAudioMutation.mutate(file.id)}
+                          disabled={analyzeAudioMutation.isPending}
+                          data-testid={`button-analyze-${file.id}`}
+                        >
+                          <Brain className="h-4 w-4 mr-1" />
+                          {analyzeAudioMutation.isPending ? 'Analyzing...' : 'AI Analysis'}
                         </Button>
                         
                         {file.transcription && (

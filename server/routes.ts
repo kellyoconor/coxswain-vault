@@ -3,20 +3,52 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 import { ObjectPermission } from "./objectAcl";
-import { insertSessionSchema, insertAudioFileSchema, insertVideoFileSchema, insertRaceDataSchema } from "@shared/schema";
+import { speechAnalysisService } from "./speechAnalysisService";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertSessionSchema, insertAudioFileSchema, insertVideoFileSchema, insertRaceDataSchema, insertSharedRecordingSchema, insertRecordingCommentSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
+import { nanoid } from "nanoid";
+import fs from "fs";
 
-// Mock user ID for development - in production this would come from authentication
+// Mock user ID for development - can be overridden by authentication
 const MOCK_USER_ID = "user-1";
+
+// Helper to get user ID from request (mock or authenticated)
+function getUserId(req: any): string {
+  return req.user?.claims?.sub || MOCK_USER_ID;
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const objectStorageService = new ObjectStorageService();
 
+  // Set up authentication (optional for development)
+  try {
+    // Only setup auth if Replit environment variables are available
+    if (process.env.REPL_ID) {
+      await setupAuth(app);
+    }
+  } catch (error: any) {
+    console.log("Auth setup skipped for development:", error.message);
+  }
+
+  // Auth user endpoint
+  app.get('/api/auth/user', async (req, res) => {
+    try {
+      const userId = getUserId(req);
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
   // Dashboard stats endpoint
   app.get("/api/dashboard/stats", async (req, res) => {
     try {
-      const stats = await storage.getDashboardStats(MOCK_USER_ID);
+      const userId = getUserId(req);
+      const stats = await storage.getDashboardStats(userId);
       res.json(stats);
     } catch (error) {
       console.error("Error fetching dashboard stats:", error);
@@ -28,7 +60,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/dashboard/trends", async (req, res) => {
     try {
       const days = parseInt(req.query.days as string) || 30;
-      const trends = await storage.getSessionTrends(MOCK_USER_ID, days);
+      const userId = getUserId(req);
+      const trends = await storage.getSessionTrends(userId, days);
       res.json(trends);
     } catch (error) {
       console.error("Error fetching session trends:", error);
@@ -41,7 +74,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const startDate = req.query.startDate ? new Date(req.query.startDate as string) : undefined;
       const endDate = req.query.endDate ? new Date(req.query.endDate as string) : undefined;
-      const wordFrequencies = await storage.getUserWordFrequencies(MOCK_USER_ID, startDate, endDate);
+      const userId = getUserId(req);
+      const wordFrequencies = await storage.getUserWordFrequencies(userId, startDate, endDate);
       res.json(wordFrequencies);
     } catch (error) {
       console.error("Error fetching word frequencies:", error);
@@ -52,7 +86,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Insights endpoint
   app.get("/api/insights", async (req, res) => {
     try {
-      const insights = await storage.getUserInsights(MOCK_USER_ID);
+      const userId = getUserId(req);
+      const insights = await storage.getUserInsights(userId);
       res.json(insights);
     } catch (error) {
       console.error("Error fetching insights:", error);
@@ -237,6 +272,189 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Error creating race data:", error);
         res.status(500).json({ error: "Failed to create race data" });
       }
+    }
+  });
+
+  // Speech analysis endpoints
+  app.post("/api/audio-files/:id/analyze", async (req, res) => {
+    try {
+      const audioFileId = req.params.id;
+      const audioFile = await storage.getAudioFile(audioFileId);
+      
+      if (!audioFile) {
+        return res.status(404).json({ error: "Audio file not found" });
+      }
+
+      // For demo purposes, create mock analysis
+      // In production, you would use speechAnalysisService.performCompleteAnalysis
+      const mockSpeechPattern = {
+        audioFileId: audioFile.id,
+        sessionId: audioFile.sessionId,
+        averagePace: 150,
+        pauseCount: 12,
+        totalPauseTime: 6.5,
+        fillerWordCount: 8,
+        fillerWords: { "um": 3, "uh": 2, "like": 3 },
+        toneAnalysis: { confidence: 75, clarity: 80, energy: 70 },
+        commandClarityScore: 78,
+        improvementSuggestions: [
+          "Consider reducing filler words to improve command clarity",
+          "Practice maintaining consistent energy levels throughout the session"
+        ]
+      };
+
+      const speechPattern = await storage.createSpeechPattern(mockSpeechPattern);
+
+      // Generate coaching insights
+      const mockInsight = {
+        sessionId: audioFile.sessionId,
+        userId: getUserId(req),
+        speechPatternId: speechPattern.id,
+        insightType: "clarity_boost",
+        title: "Improve Command Clarity",
+        description: "Your communication could be enhanced by reducing filler words and maintaining consistent pace",
+        actionableAdvice: {
+          immediate: ["Focus on speaking clearly without 'um' and 'uh'"],
+          shortTerm: ["Practice commands at 140-160 words per minute"],
+          longTerm: ["Develop a personal command vocabulary"]
+        },
+        confidenceScore: 0.85,
+        severity: "info"
+      };
+
+      const coachingInsight = await storage.createCoachingInsight(mockInsight);
+
+      res.json({ speechPattern, coachingInsight });
+    } catch (error) {
+      console.error("Error analyzing audio:", error);
+      res.status(500).json({ error: "Failed to analyze audio" });
+    }
+  });
+
+  // Get speech patterns for a session
+  app.get("/api/sessions/:id/speech-patterns", async (req, res) => {
+    try {
+      const sessionId = req.params.id;
+      const patterns = await storage.getSessionSpeechPatterns(sessionId);
+      res.json(patterns);
+    } catch (error) {
+      console.error("Error fetching speech patterns:", error);
+      res.status(500).json({ error: "Failed to fetch speech patterns" });
+    }
+  });
+
+  // Coaching insights endpoints
+  app.get("/api/coaching-insights", async (req, res) => {
+    try {
+      const userId = getUserId(req);
+      const limit = parseInt(req.query.limit as string) || 20;
+      const insights = await storage.getUserCoachingInsights(userId, limit);
+      res.json(insights);
+    } catch (error) {
+      console.error("Error fetching coaching insights:", error);
+      res.status(500).json({ error: "Failed to fetch coaching insights" });
+    }
+  });
+
+  app.patch("/api/coaching-insights/:id/read", async (req, res) => {
+    try {
+      const insightId = req.params.id;
+      await storage.markCoachingInsightAsRead(insightId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking insight as read:", error);
+      res.status(500).json({ error: "Failed to mark insight as read" });
+    }
+  });
+
+  // Sharing endpoints
+  app.post("/api/sessions/:id/share", async (req, res) => {
+    try {
+      const sessionId = req.params.id;
+      const userId = getUserId(req);
+      const { sharedWith, permissions, expiresAt } = req.body;
+      
+      const shareToken = nanoid(32);
+      
+      const sharedRecording = await storage.createSharedRecording({
+        sessionId,
+        ownerId: userId,
+        sharedWith: sharedWith || [],
+        permissions: permissions || "view",
+        shareToken,
+        expiresAt: expiresAt ? new Date(expiresAt) : undefined,
+        isPublic: false
+      });
+
+      res.json(sharedRecording);
+    } catch (error) {
+      console.error("Error sharing recording:", error);
+      res.status(500).json({ error: "Failed to share recording" });
+    }
+  });
+
+  app.get("/api/shared/:token", async (req, res) => {
+    try {
+      const token = req.params.token;
+      const sharedRecording = await storage.getSharedRecordingByToken(token);
+      
+      if (!sharedRecording) {
+        return res.status(404).json({ error: "Shared recording not found" });
+      }
+
+      if (sharedRecording.expiresAt && new Date() > sharedRecording.expiresAt) {
+        return res.status(410).json({ error: "Shared recording has expired" });
+      }
+
+      const session = await storage.getSessionWithFiles(sharedRecording.sessionId);
+      res.json({ sharedRecording, session });
+    } catch (error) {
+      console.error("Error fetching shared recording:", error);
+      res.status(500).json({ error: "Failed to fetch shared recording" });
+    }
+  });
+
+  // Comments on shared recordings
+  app.post("/api/shared/:token/comments", async (req, res) => {
+    try {
+      const token = req.params.token;
+      const userId = getUserId(req);
+      const { content, timestamp, parentId } = req.body;
+      
+      const sharedRecording = await storage.getSharedRecordingByToken(token);
+      if (!sharedRecording) {
+        return res.status(404).json({ error: "Shared recording not found" });
+      }
+
+      const comment = await storage.createRecordingComment({
+        sharedRecordingId: sharedRecording.id,
+        userId,
+        content,
+        timestamp: timestamp || null,
+        parentId: parentId || undefined
+      });
+
+      res.json(comment);
+    } catch (error) {
+      console.error("Error creating comment:", error);
+      res.status(500).json({ error: "Failed to create comment" });
+    }
+  });
+
+  app.get("/api/shared/:token/comments", async (req, res) => {
+    try {
+      const token = req.params.token;
+      const sharedRecording = await storage.getSharedRecordingByToken(token);
+      
+      if (!sharedRecording) {
+        return res.status(404).json({ error: "Shared recording not found" });
+      }
+
+      const comments = await storage.getRecordingComments(sharedRecording.id);
+      res.json(comments);
+    } catch (error) {
+      console.error("Error fetching comments:", error);
+      res.status(500).json({ error: "Failed to fetch comments" });
     }
   });
 

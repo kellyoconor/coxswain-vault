@@ -13,6 +13,14 @@ import {
   type InsertWordFrequency,
   type Insight,
   type InsertInsight,
+  type SpeechPattern,
+  type InsertSpeechPattern,
+  type CoachingInsight,
+  type InsertCoachingInsight,
+  type SharedRecording,
+  type InsertSharedRecording,
+  type RecordingComment,
+  type InsertRecordingComment,
   type SessionWithFiles,
   type DashboardStats,
   type WordFrequencyData,
@@ -23,7 +31,11 @@ import {
   videoFiles,
   raceData,
   wordFrequency,
-  insights
+  insights,
+  speechPatterns,
+  coachingInsights,
+  sharedRecordings,
+  recordingComments
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql, gte, lte, count } from "drizzle-orm";
@@ -69,6 +81,31 @@ export interface IStorage {
   createInsight(insight: InsertInsight): Promise<Insight>;
   getUserInsights(userId: string, limit?: number): Promise<Insight[]>;
   markInsightAsRead(id: string): Promise<void>;
+
+  // Speech pattern methods
+  createSpeechPattern(pattern: InsertSpeechPattern): Promise<SpeechPattern>;
+  getSpeechPattern(id: string): Promise<SpeechPattern | undefined>;
+  getSpeechPatternByAudioFile(audioFileId: string): Promise<SpeechPattern | undefined>;
+  getSessionSpeechPatterns(sessionId: string): Promise<SpeechPattern[]>;
+
+  // Coaching insight methods
+  createCoachingInsight(insight: InsertCoachingInsight): Promise<CoachingInsight>;
+  getCoachingInsight(id: string): Promise<CoachingInsight | undefined>;
+  getUserCoachingInsights(userId: string, limit?: number): Promise<CoachingInsight[]>;
+  markCoachingInsightAsRead(id: string): Promise<void>;
+
+  // Shared recording methods
+  createSharedRecording(shared: InsertSharedRecording): Promise<SharedRecording>;
+  getSharedRecording(id: string): Promise<SharedRecording | undefined>;
+  getSharedRecordingByToken(token: string): Promise<SharedRecording | undefined>;
+  getUserSharedRecordings(userId: string): Promise<SharedRecording[]>;
+  updateSharedRecording(id: string, updates: Partial<InsertSharedRecording>): Promise<SharedRecording>;
+  deleteSharedRecording(id: string): Promise<void>;
+
+  // Recording comment methods
+  createRecordingComment(comment: InsertRecordingComment): Promise<RecordingComment>;
+  getRecordingComments(sharedRecordingId: string): Promise<RecordingComment[]>;
+  deleteRecordingComment(id: string): Promise<void>;
 
   // Analytics methods
   getDashboardStats(userId: string): Promise<DashboardStats>;
@@ -443,6 +480,143 @@ export class DatabaseStorage implements IStorage {
       .where(and(...whereConditions))
       .orderBy(desc(sessions.date))
       .limit(50);
+  }
+
+  // Speech pattern methods
+  async createSpeechPattern(pattern: InsertSpeechPattern): Promise<SpeechPattern> {
+    const [newPattern] = await db
+      .insert(speechPatterns)
+      .values(pattern)
+      .returning();
+    return newPattern;
+  }
+
+  async getSpeechPattern(id: string): Promise<SpeechPattern | undefined> {
+    const [pattern] = await db
+      .select()
+      .from(speechPatterns)
+      .where(eq(speechPatterns.id, id));
+    return pattern;
+  }
+
+  async getSpeechPatternByAudioFile(audioFileId: string): Promise<SpeechPattern | undefined> {
+    const [pattern] = await db
+      .select()
+      .from(speechPatterns)
+      .where(eq(speechPatterns.audioFileId, audioFileId));
+    return pattern;
+  }
+
+  async getSessionSpeechPatterns(sessionId: string): Promise<SpeechPattern[]> {
+    return await db
+      .select()
+      .from(speechPatterns)
+      .where(eq(speechPatterns.sessionId, sessionId))
+      .orderBy(desc(speechPatterns.analyzedAt));
+  }
+
+  // Coaching insight methods
+  async createCoachingInsight(insight: InsertCoachingInsight): Promise<CoachingInsight> {
+    const [newInsight] = await db
+      .insert(coachingInsights)
+      .values(insight)
+      .returning();
+    return newInsight;
+  }
+
+  async getCoachingInsight(id: string): Promise<CoachingInsight | undefined> {
+    const [insight] = await db
+      .select()
+      .from(coachingInsights)
+      .where(eq(coachingInsights.id, id));
+    return insight;
+  }
+
+  async getUserCoachingInsights(userId: string, limit = 20): Promise<CoachingInsight[]> {
+    return await db
+      .select()
+      .from(coachingInsights)
+      .where(eq(coachingInsights.userId, userId))
+      .orderBy(desc(coachingInsights.generatedAt))
+      .limit(limit);
+  }
+
+  async markCoachingInsightAsRead(id: string): Promise<void> {
+    await db
+      .update(coachingInsights)
+      .set({ isRead: true })
+      .where(eq(coachingInsights.id, id));
+  }
+
+  // Shared recording methods
+  async createSharedRecording(shared: InsertSharedRecording): Promise<SharedRecording> {
+    const [newShared] = await db
+      .insert(sharedRecordings)
+      .values(shared)
+      .returning();
+    return newShared;
+  }
+
+  async getSharedRecording(id: string): Promise<SharedRecording | undefined> {
+    const [shared] = await db
+      .select()
+      .from(sharedRecordings)
+      .where(eq(sharedRecordings.id, id));
+    return shared;
+  }
+
+  async getSharedRecordingByToken(token: string): Promise<SharedRecording | undefined> {
+    const [shared] = await db
+      .select()
+      .from(sharedRecordings)
+      .where(eq(sharedRecordings.shareToken, token));
+    return shared;
+  }
+
+  async getUserSharedRecordings(userId: string): Promise<SharedRecording[]> {
+    return await db
+      .select()
+      .from(sharedRecordings)
+      .where(eq(sharedRecordings.ownerId, userId))
+      .orderBy(desc(sharedRecordings.createdAt));
+  }
+
+  async updateSharedRecording(id: string, updates: Partial<InsertSharedRecording>): Promise<SharedRecording> {
+    const [updated] = await db
+      .update(sharedRecordings)
+      .set(updates)
+      .where(eq(sharedRecordings.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteSharedRecording(id: string): Promise<void> {
+    await db
+      .delete(sharedRecordings)
+      .where(eq(sharedRecordings.id, id));
+  }
+
+  // Recording comment methods
+  async createRecordingComment(comment: InsertRecordingComment): Promise<RecordingComment> {
+    const [newComment] = await db
+      .insert(recordingComments)
+      .values(comment)
+      .returning();
+    return newComment;
+  }
+
+  async getRecordingComments(sharedRecordingId: string): Promise<RecordingComment[]> {
+    return await db
+      .select()
+      .from(recordingComments)
+      .where(eq(recordingComments.sharedRecordingId, sharedRecordingId))
+      .orderBy(desc(recordingComments.createdAt));
+  }
+
+  async deleteRecordingComment(id: string): Promise<void> {
+    await db
+      .delete(recordingComments)
+      .where(eq(recordingComments.id, id));
   }
 }
 

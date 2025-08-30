@@ -10,12 +10,14 @@ import {
   Plus, 
   Settings, 
   Video,
-  Waves
+  Waves,
+  Brain
 } from "lucide-react";
 
 const navigation = [
   { name: "Dashboard", href: "/", icon: BarChart3, current: true },
   { name: "Audio Analysis", href: "/audio-analysis", icon: Mic, current: false },
+  { name: "Coaching Insights", href: "/coaching-insights", icon: Brain, current: false },
   { name: "Race Data", href: "/race-data", icon: FileText, current: false },
   { name: "Video Review", href: "/video-review", icon: Video, current: false },
   { name: "Timeline", href: "/timeline", icon: Calendar, current: false },
