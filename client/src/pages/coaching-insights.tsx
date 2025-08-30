@@ -89,30 +89,30 @@ export default function CoachingInsights() {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="container mx-auto p-4 md:p-6 space-y-4 md:space-y-6">
+      <div className="flex flex-col space-y-3 md:flex-row md:items-center md:justify-between md:space-y-0">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">AI Coaching Insights</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">AI Coaching Insights</h1>
+          <p className="text-sm md:text-base text-muted-foreground">
             Advanced speech analysis and personalized coaching recommendations
           </p>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" className="w-full md:w-auto">
           <Share2 className="w-4 h-4 mr-2" />
           Share Analysis
         </Button>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="insights">Coaching Insights</TabsTrigger>
-          <TabsTrigger value="patterns">Speech Patterns</TabsTrigger>
-          <TabsTrigger value="progress">Progress Tracking</TabsTrigger>
-          <TabsTrigger value="collaboration">Team Collaboration</TabsTrigger>
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4 md:space-y-6">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 gap-1">
+          <TabsTrigger value="insights" className="text-xs md:text-sm">Insights</TabsTrigger>
+          <TabsTrigger value="patterns" className="text-xs md:text-sm">Patterns</TabsTrigger>
+          <TabsTrigger value="progress" className="text-xs md:text-sm">Progress</TabsTrigger>
+          <TabsTrigger value="collaboration" className="text-xs md:text-sm">Team</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="insights" className="space-y-6">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <TabsContent value="insights" className="space-y-4 md:space-y-6">
+          <div className="grid gap-3 md:gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Total Insights</CardTitle>
@@ -244,8 +244,8 @@ export default function CoachingInsights() {
           </div>
         </TabsContent>
 
-        <TabsContent value="patterns" className="space-y-6">
-          <div className="grid gap-6 md:grid-cols-2">
+        <TabsContent value="patterns" className="space-y-4 md:space-y-6">
+          <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -349,8 +349,8 @@ export default function CoachingInsights() {
           </Card>
         </TabsContent>
 
-        <TabsContent value="collaboration" className="space-y-6">
-          <div className="grid gap-6 md:grid-cols-2">
+        <TabsContent value="collaboration" className="space-y-4 md:space-y-6">
+          <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">

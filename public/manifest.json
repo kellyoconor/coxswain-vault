@@ -1,0 +1,54 @@
+{
+  "name": "CoxswainTracker - Rowing Performance Analytics",
+  "short_name": "CoxswainTracker",
+  "description": "AI-powered rowing performance analytics platform for coxswains and rowers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait-primary",
+  "categories": ["sports", "analytics", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icon-512x512.png", 
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Upload Audio",
+      "short_name": "Upload",
+      "description": "Upload new audio recording for analysis",
+      "url": "/audio-analysis",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "View Insights",
+      "short_name": "Insights", 
+      "description": "View AI coaching insights",
+      "url": "/coaching-insights",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+    }
+  ],
+  "share_target": {
+    "action": "/upload",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "audio",
+          "accept": ["audio/*"]
+        }
+      ]
+    }
+  }
+}
