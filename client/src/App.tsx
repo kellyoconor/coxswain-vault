@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { MobileSidebar } from "@/components/ui/layout/mobile-sidebar";
 import { useState } from "react";
 import Dashboard from "@/pages/dashboard";
+import UploadPage from "@/pages/upload";
 import AudioAnalysis from "@/pages/audio-analysis";
 import RaceDataPage from "@/pages/race-data";
 import VideoReview from "@/pages/video-review";
@@ -17,6 +18,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/upload" component={UploadPage} />
       <Route path="/audio-analysis" component={AudioAnalysis} />
       <Route path="/race-data" component={RaceDataPage} />
       <Route path="/video-review" component={VideoReview} />

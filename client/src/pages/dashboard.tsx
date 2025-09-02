@@ -272,32 +272,6 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Upload Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <UploadZone
-          type="audio"
-          title="Audio Upload"
-          description="Supports MP3, WAV, M4A (Max 100MB)"
-          accept=".mp3,.wav,.m4a"
-          maxSize={100 * 1024 * 1024}
-        />
-        
-        <UploadZone
-          type="csv"
-          title="Race Data"
-          description="Race timing and performance data"
-          accept=".csv"
-          maxSize={10 * 1024 * 1024}
-        />
-        
-        <UploadZone
-          type="video"
-          title="Video Upload"
-          description="Supports MP4, MOV, AVI (Max 500MB)"
-          accept=".mp4,.mov,.avi"
-          maxSize={500 * 1024 * 1024}
-        />
-      </div>
 
       {/* Analytics Dashboard */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
