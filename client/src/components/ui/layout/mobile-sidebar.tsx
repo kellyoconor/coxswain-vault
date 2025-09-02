@@ -20,7 +20,6 @@ const navigation = [
   { name: "Upload", href: "/upload", icon: Upload, current: false },
   { name: "Audio Analysis", href: "/audio-analysis", icon: Mic, current: false },
   { name: "Race Data", href: "/race-data", icon: FileText, current: false },
-  { name: "Video Review", href: "/video-review", icon: Video, current: false },
   { name: "Timeline", href: "/timeline", icon: Calendar, current: false },
   { name: "Settings", href: "/settings", icon: Settings, current: false },
 ];

@@ -21,7 +21,6 @@ function Router() {
       <Route path="/upload" component={UploadPage} />
       <Route path="/audio-analysis" component={AudioAnalysis} />
       <Route path="/race-data" component={RaceDataPage} />
-      <Route path="/video-review" component={VideoReview} />
       <Route path="/timeline" component={Timeline} />
       <Route component={NotFound} />
     </Switch>
