@@ -169,7 +169,6 @@ export default function Dashboard() {
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <div className="flex-1">
           <h2 className="text-2xl font-bold text-foreground">Training Analytics</h2>
-          <p className="text-muted-foreground">Monitor your rowing performance metrics and insights</p>
         </div>
         <div className="flex-shrink-0 sm:mt-0">
           <Button variant="outline" size="sm">
