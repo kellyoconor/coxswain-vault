@@ -53,9 +53,9 @@ function App() {
                   
                   <div>
                     <h2 className="text-xl md:text-2xl font-semibold text-card-foreground" data-testid="page-title">
-                      NK Performance
+                      Coxswain Vault
                     </h2>
-                    <p className="text-sm text-muted-foreground hidden md:block">Rowing Analytics Platform</p>
+                    <p className="text-sm text-muted-foreground hidden md:block">Rowing Performance Analytics</p>
                   </div>
                 </div>
                 

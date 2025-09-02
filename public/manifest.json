@@ -1,7 +1,7 @@
 {
-  "name": "NK Performance - Professional Rowing Analytics",
-  "short_name": "NK Performance",
-  "description": "Professional rowing electronics and analytics platform powered by NK Sports technology",
+  "name": "Coxswain Vault - Rowing Performance Analytics",
+  "short_name": "Coxswain Vault",
+  "description": "Advanced rowing performance analytics and coaching insights platform for coxswains and rowers",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

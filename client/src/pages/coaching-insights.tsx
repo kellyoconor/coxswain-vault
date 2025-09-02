@@ -95,7 +95,7 @@ export default function CoachingInsights() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl md:text-4xl font-bold">Coaching Insights</h1>
-            <p className="text-blue-100 mt-2">Professional-grade audio analysis for competitive rowing</p>
+            <p className="text-blue-100 mt-2">Advanced audio analysis and performance coaching for rowing</p>
             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-blue-100">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-blue-100 rounded-full"></div>
@@ -127,7 +127,7 @@ export default function CoachingInsights() {
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Advanced Analytics</h2>
           <p className="text-sm md:text-base text-muted-foreground">
-            Professional coaching tools powered by NK Sports technology
+            Comprehensive coaching insights and performance analysis tools
           </p>
         </div>
         <Button variant="outline" className="w-full md:w-auto">

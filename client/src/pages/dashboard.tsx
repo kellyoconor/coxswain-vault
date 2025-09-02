@@ -168,12 +168,12 @@ export default function Dashboard() {
       <div className="bg-gradient-to-r from-primary to-primary/80 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold">Performance Dashboard</h1>
-            <p className="text-blue-100 mt-2">Professional rowing electronics & analytics platform</p>
+            <h1 className="text-3xl md:text-4xl font-bold">Coxswain Vault</h1>
+            <p className="text-blue-100 mt-2">Advanced rowing performance analytics & insights platform</p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm text-blue-100">
-              <span>• Waterproof Electronics</span>
-              <span>• Real-time Performance Data</span>
-              <span>• Professional Grade Analytics</span>
+              <span>• Audio Analysis</span>
+              <span>• Performance Tracking</span>
+              <span>• Coaching Insights</span>
             </div>
           </div>
           <div className="hidden md:block">
