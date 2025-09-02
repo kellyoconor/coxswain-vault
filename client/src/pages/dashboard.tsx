@@ -173,9 +173,9 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Total Sessions</p>
-                <p className="text-2xl font-bold text-card-foreground">
+                <div className="text-2xl font-bold text-card-foreground">
                   {statsLoading ? <Skeleton className="h-8 w-12" /> : stats?.totalSessions || 0}
-                </p>
+                </div>
               </div>
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
                 <Mic className="h-6 w-6 text-primary" />
@@ -194,9 +194,9 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Words Analyzed</p>
-                <p className="text-2xl font-bold text-card-foreground">
+                <div className="text-2xl font-bold text-card-foreground">
                   {statsLoading ? <Skeleton className="h-8 w-16" /> : (stats?.totalWords || 0).toLocaleString()}
-                </p>
+                </div>
               </div>
               <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
                 <Activity className="h-6 w-6 text-secondary" />
@@ -215,9 +215,9 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Avg. Session Time</p>
-                <p className="text-2xl font-bold text-card-foreground">
+                <div className="text-2xl font-bold text-card-foreground">
                   {statsLoading ? <Skeleton className="h-8 w-12" /> : `${stats?.avgSessionTime || 0}m`}
-                </p>
+                </div>
               </div>
               <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
                 <Clock className="h-6 w-6 text-accent" />
@@ -242,9 +242,9 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Top Command</p>
-                <p className="text-2xl font-bold text-card-foreground">
+                <div className="text-2xl font-bold text-card-foreground">
                   {statsLoading ? <Skeleton className="h-8 w-16" /> : `"${stats?.topCommand || "N/A"}"`}
-                </p>
+                </div>
               </div>
               <div className="w-12 h-12 bg-chart-5/10 rounded-lg flex items-center justify-center">
                 <Trophy className="h-6 w-6 text-chart-5" />
