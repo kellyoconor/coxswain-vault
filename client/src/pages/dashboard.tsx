@@ -166,12 +166,12 @@ export default function Dashboard() {
     <div className="space-y-6" data-testid="dashboard-page">
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-foreground">Training Analytics</h2>
           <p className="text-muted-foreground">Monitor your rowing performance metrics and insights</p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-2">
+        <div className="flex-shrink-0">
           <Button variant="outline" size="sm">
             <Download className="h-4 w-4 mr-2" />
             Export Data
