@@ -23,7 +23,6 @@ function Router() {
       <Route path="/race-data" component={RaceDataPage} />
       <Route path="/video-review" component={VideoReview} />
       <Route path="/timeline" component={Timeline} />
-      <Route path="/coaching-insights" component={CoachingInsights} />
       <Route component={NotFound} />
     </Switch>
   );
