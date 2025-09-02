@@ -29,7 +29,8 @@ import {
   BarChart3,
   FolderOutput,
   CalendarCheck,
-  Plus
+  Plus,
+  Waves
 } from "lucide-react";
 
 interface DashboardStats {
@@ -163,6 +164,40 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6" data-testid="dashboard-page">
+      {/* NK Sports Hero Section */}
+      <div className="bg-gradient-to-r from-primary to-primary/80 rounded-lg p-6 text-white">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold">Performance Dashboard</h1>
+            <p className="text-blue-100 mt-2">Professional rowing electronics & analytics platform</p>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm text-blue-100">
+              <span>• Waterproof Electronics</span>
+              <span>• Real-time Performance Data</span>
+              <span>• Professional Grade Analytics</span>
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <div className="w-20 h-20 bg-white/20 rounded-lg flex items-center justify-center">
+              <Waves className="h-10 w-10 text-white" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold text-foreground">Training Analytics</h2>
+          <p className="text-muted-foreground">Monitor your rowing performance metrics and insights</p>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <Button variant="outline" size="sm">
+            <Download className="h-4 w-4 mr-2" />
+            Export Data
+          </Button>
+        </div>
+      </div>
+
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card data-testid="stat-total-sessions">

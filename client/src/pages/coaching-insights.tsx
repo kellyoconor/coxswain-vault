@@ -63,8 +63,8 @@ export default function CoachingInsights() {
   });
 
   const markAsReadMutation = useMutation({
-    mutationFn: (insightId: string) => 
-      apiRequest(`/api/coaching-insights/${insightId}/read`, { method: "PATCH" }),
+    mutationFn: async (insightId: string) => 
+      await apiRequest(`/api/coaching-insights/${insightId}/read`, "PATCH"),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/coaching-insights"] });
     }
@@ -90,11 +90,44 @@ export default function CoachingInsights() {
 
   return (
     <div className="container mx-auto p-4 md:p-6 space-y-4 md:space-y-6">
+      {/* NK Sports Professional Features Section */}
+      <div className="bg-gradient-to-r from-primary to-primary/80 rounded-lg p-6 text-white">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold">Coaching Insights</h1>
+            <p className="text-blue-100 mt-2">Professional-grade audio analysis for competitive rowing</p>
+            <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-blue-100">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-100 rounded-full"></div>
+                <span>Waterproof Recording</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-100 rounded-full"></div>
+                <span>AI Speech Analysis</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-100 rounded-full"></div>
+                <span>Performance Metrics</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-100 rounded-full"></div>
+                <span>Team Collaboration</span>
+              </div>
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <div className="w-20 h-20 bg-white/20 rounded-lg flex items-center justify-center">
+              <Brain className="h-10 w-10 text-white" />
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="flex flex-col space-y-3 md:flex-row md:items-center md:justify-between md:space-y-0">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">AI Coaching Insights</h1>
+          <h2 className="text-2xl font-bold tracking-tight">Advanced Analytics</h2>
           <p className="text-sm md:text-base text-muted-foreground">
-            Advanced speech analysis and personalized coaching recommendations
+            Professional coaching tools powered by NK Sports technology
           </p>
         </div>
         <Button variant="outline" className="w-full md:w-auto">

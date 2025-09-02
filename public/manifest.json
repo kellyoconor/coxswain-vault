@@ -1,7 +1,7 @@
 {
-  "name": "CoxswainTracker - Rowing Performance Analytics",
-  "short_name": "CoxswainTracker",
-  "description": "AI-powered rowing performance analytics platform for coxswains and rowers",
+  "name": "NK Performance - Professional Rowing Analytics",
+  "short_name": "NK Performance",
+  "description": "Professional rowing electronics and analytics platform powered by NK Sports technology",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

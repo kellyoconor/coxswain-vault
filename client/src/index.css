@@ -1,23 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url("https://releases.transloadit.com/uppy/v3.28.0/uppy.min.css");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: hsl(210, 40%, 98%);
-  --foreground: hsl(222, 47%, 11%);
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(210, 22%, 22%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 47%, 11%);
+  --card-foreground: hsl(210, 22%, 22%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 47%, 11%);
-  --primary: hsl(221, 83%, 53%);
-  --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(186, 78%, 32%);
-  --secondary-foreground: hsl(210, 40%, 98%);
-  --muted: hsl(214, 32%, 91%);
-  --muted-foreground: hsl(215, 16%, 47%);
-  --accent: hsl(27, 96%, 61%);
-  --accent-foreground: hsl(210, 40%, 98%);
+  --popover-foreground: hsl(210, 22%, 22%);
+  --primary: hsl(210, 100%, 42%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 100%, 95%);
+  --secondary-foreground: hsl(210, 100%, 25%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(210, 16%, 50%);
+  --accent: hsl(210, 100%, 92%);
+  --accent-foreground: hsl(210, 100%, 35%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 40%, 98%);
   --border: hsl(214, 32%, 91%);
@@ -153,8 +154,6 @@
 }
 
 /* Uppy dashboard styles integration */
-@import url("https://releases.transloadit.com/uppy/v3.28.0/uppy.min.css");
-
 .uppy-Dashboard-inner {
   border-radius: var(--radius) !important;
   border: 1px solid hsl(var(--border)) !important;
