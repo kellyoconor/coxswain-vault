@@ -72,7 +72,7 @@ function App() {
                     </span>
                   </div>
                   <div className="w-8 h-8 md:w-10 md:h-10 bg-muted rounded-full flex items-center justify-center" data-testid="user-avatar">
-                    <span className="text-xs md:text-sm font-medium text-muted-foreground">U</span>
+                    <span className="text-xs md:text-sm font-medium text-muted-foreground">KO</span>
                   </div>
                 </div>
               </div>
