@@ -164,25 +164,6 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6" data-testid="dashboard-page">
-      {/* NK Sports Hero Section */}
-      <div className="bg-gradient-to-r from-primary to-primary/80 rounded-lg p-6 text-white">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold">Coxswain Vault</h1>
-            <p className="text-blue-100 mt-2">Advanced rowing performance analytics & insights platform</p>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm text-blue-100">
-              <span>• Audio Analysis</span>
-              <span>• Performance Tracking</span>
-              <span>• Coaching Insights</span>
-            </div>
-          </div>
-          <div className="hidden md:block">
-            <div className="w-20 h-20 bg-white/20 rounded-lg flex items-center justify-center">
-              <Waves className="h-10 w-10 text-white" />
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
