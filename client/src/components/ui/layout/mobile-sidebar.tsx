@@ -12,7 +12,8 @@ import {
   Video,
   Waves,
   Brain,
-  X
+  X,
+  Download
 } from "lucide-react";
 
 const navigation = [
@@ -73,6 +74,18 @@ export function MobileSidebar({ sidebarOpen, setSidebarOpen }: MobileSidebarProp
             );
           })}
         </nav>
+        
+        {/* Desktop Export Button */}
+        <div className="p-4 border-t border-border">
+          <Button 
+            variant="outline" 
+            className="w-full justify-start" 
+            data-testid="button-export-data-desktop"
+          >
+            <Download className="h-4 w-4 mr-3" />
+            Export Data
+          </Button>
+        </div>
         
       </div>
 
@@ -135,8 +148,17 @@ export function MobileSidebar({ sidebarOpen, setSidebarOpen }: MobileSidebarProp
               })}
             </nav>
             
-            {/* Mobile Quick Upload */}
-            <div className="p-4 border-t border-border">
+            {/* Mobile Actions */}
+            <div className="p-4 border-t border-border space-y-2">
+              <Button 
+                variant="outline"
+                className="w-full justify-start" 
+                onClick={() => setSidebarOpen(false)}
+                data-testid="mobile-button-export-data"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Export Data
+              </Button>
               <Button 
                 className="w-full" 
                 onClick={() => setSidebarOpen(false)}
