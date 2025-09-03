@@ -1,6 +1,61 @@
-node_modules
-dist
-.DS_Store
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables & secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+dist/
+build/
 server/public
-vite.config.ts.*
+
+# Cache directories
+.npm
+.eslintcache
+.parcel-cache
+
+# Database files
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Archive files
 *.tar.gz
+*.zip
+*.rar
+
+# Vite specific
+vite.config.ts.*
+
+# TypeScript cache
+*.tsbuildinfo
